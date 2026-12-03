@@ -1,12 +1,36 @@
-import React from 'react';
-
-const source = '/materiels.json';
+import React from "react";
+import { useEffect, useState } from "react";
+import CarteMateriel from "./CarteMateriel";
 
 export default function Catalogue() {
-  // À compléter : chargement des données, recherche et affichage des cartes.
+  const [materiels, setMateriels] = useState([]);
+
+  useEffect(() => {
+    async function fetchMateriels() {
+      try {
+        const response = await fetch("/materiels.json");
+
+        if (!response.ok) {
+          throw new Error("Erreur lors fetch les donnees");
+        }
+
+        const data = await response.json();
+
+        setMateriels(data);
+        console.log(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchMateriels();
+  }, []);
+
   return (
-    <section aria-label="Catalogue">
-      <p>Catalogue à compléter. Source fournie · {source}</p>
-    </section>
+    <div>
+      {materiels.map((materiel) => (
+        <CarteMateriel key={materiel.id} materiel={materiel} />
+      ))}
+    </div>
   );
 }
