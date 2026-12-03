@@ -4,6 +4,7 @@ import CarteMateriel from "./CarteMateriel";
 
 export default function Catalogue() {
   const [materiels, setMateriels] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     async function fetchMateriels() {
@@ -28,6 +29,12 @@ export default function Catalogue() {
 
   return (
     <div>
+      <input
+        type="text"
+        placeholder="Rechercher par nom"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
       {materiels.map((materiel) => (
         <CarteMateriel key={materiel.id} materiel={materiel} />
       ))}
